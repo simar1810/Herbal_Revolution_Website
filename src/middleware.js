@@ -10,20 +10,22 @@ const ANDROID_REGEX = /Android/i;
 
 export function middleware(request) {
   const pathname = request.nextUrl.pathname;
-  if (!pathname.startsWith('/app')) {
-    return NextResponse.next();
+  
+  // Only redirect if the path is exactly '/app', not '/app/something'
+  if (pathname === '/app') {
+    const userAgent = request.headers.get('user-agent') || '';
+
+    if (IOS_REGEX.test(userAgent)) {
+      return NextResponse.redirect(APP_STORE_URL, { status: 302 });
+    }
+
+    if (ANDROID_REGEX.test(userAgent)) {
+      return NextResponse.redirect(PLAY_STORE_URL, { status: 302 });
+    }
   }
 
-  const userAgent = request.headers.get('user-agent') || '';
-
-  if (IOS_REGEX.test(userAgent)) {
-    return NextResponse.redirect(APP_STORE_URL, { status: 302 });
-  }
-
-  if (ANDROID_REGEX.test(userAgent)) {
-    return NextResponse.redirect(PLAY_STORE_URL, { status: 302 });
-  }
-
+  // For any other path (including /app/loginClient, etc.), let it pass through
+  // This allows deep linking to work - Play Store/App Store will handle the deep link
   return NextResponse.next();
 }
 
