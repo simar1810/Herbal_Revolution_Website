@@ -6,9 +6,9 @@
     ],
     "target": {
       "namespace": "android_app",
-      "package_name": "com.wellnessz.healthwithdhriti",
+      "package_name": "com.wellnessz.herbalrevolution",
       "sha256_cert_fingerprints": [
-        "15:66:F2:82:B2:78:D9:6F:CF:E2:AE:43:A4:30:24:60:86:04:02:8D:98:DE:F1:0A:2C:DB:3A:76:B2:63:2A:D2"
+        "75:98:61:15:B5:AD:B6:B2:D3:74:69:24:6D:11:B0:8E:2C:1F:F8:86:04:6E:CE:24:AB:C8:36:6A:C0:16:14:10"
       ]
     }
   }
